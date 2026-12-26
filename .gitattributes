@@ -1,0 +1,2 @@
+# install.sh must keep Unix line endings, also when this is downloaded on Windows
+* text=auto eol=lf

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "second-wind"
+version = "0.1.0"
+description = "Back up Nutanix AHV VMs to a Synology SMB share or Azure Blob Storage"
+license = { text = "AGPL-3.0" }
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31", "zstandard>=0.22", "flask>=3", "cheroot>=10", "cryptography>=42", "smbprotocol>=1.13",
+    "azure-storage-blob>=12.19", "azure-identity>=1.15", "segno>=1.6", "pyjwt[crypto]>=2.10",
+    "dissect.volume>=3.15", "dissect.hypervisor>=3.17", "dissect.ntfs>=3.13", "dissect.extfs>=3.12",
+    "dissect.xfs>=3.11", "dissect.fat>=3.10", "dissect.btrfs>=1.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-xdist", "ruff>=0.6"]
+
+[project.scripts]
+second-wind = "second_wind.__main__:main"
+
+[tool.setuptools]
+packages = ["second_wind"]
+
+[tool.setuptools.package-data]
+second_wind = ["static/*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+# Errors, likely bugs, security (S), import order, modern syntax, simplifications.
+select = ["E", "F", "W", "B", "I", "UP", "S", "C4", "SIM", "RET"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "B018", "B023", "B905", "E501", "RET503", "F811"] # tests use asserts, fixed passwords and predictable random data on purpose

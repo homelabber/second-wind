@@ -1,0 +1,39 @@
+[Unit]
+Description=Second Wind backup server
+Wants=network-online.target
+After=network-online.target remote-fs.target
+
+[Service]
+User=second-wind
+Group=second-wind
+StateDirectory=second-wind
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/opt/second-wind/bin/second-wind
+Restart=on-failure
+RestartSec=10
+# Running work is cancelled first, so its temporary VMs and images are removed.
+KillMode=mixed
+TimeoutStopSec=5min
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+# The service only needs its own files, the storage folder and the network.
+CapabilityBoundingSet=
+PrivateDevices=true
+ProtectClock=true
+ProtectControlGroups=true
+ProtectHostname=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target
