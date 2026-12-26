@@ -2,7 +2,7 @@
 
 *Your VM went down. Give it a second wind.*
 
-Backs up Nutanix AHV VMs to a Synology or Azure Blob Storage. Everything is done in the browser: setup, schedules,
+Backs up Nutanix AHV VMs to Local SAN or Azure Blob Storage. Everything is done in the browser: setup, schedules,
 backups, restores and logs.
 
 **Status: backups and an automatic restore test have run on a real cluster.** Replacing a VM has only been tried on a
